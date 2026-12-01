@@ -9,14 +9,10 @@ const student = std_list();
 student.forEach((i) => console.log(i.name))
 console.log("Hello!");
 
-// Creating HTTP Server
-
-const server = http.createServer((req, res) => {
+const main_fun = (req, res) => {
 if(req.url === '/favicon.ico'){return;}
 const my_url = url.parse(req.url, true)
-const my_url1 = url.parse(req.url)
-console.log(my_url);
-console.log(my_url1);
+console.log(req.method);
 const name = my_url.query.name;
 switch(my_url.pathname){
     case '/':
@@ -37,8 +33,22 @@ switch(my_url.pathname){
     default:
         res.end("Error 404, The Data Not Found ..");
         break;
-}
+}}
+
+// Creating HTTP Server
+const server = http.createServer(main_fun);
+server.listen(2000, () => console.log("Server is running ! in http//localhost:2000/"));
+
+// above code using express ..
+const express = require('express')
+const app = express();
+
+app.get('/', (req, res) => {
+    res.end("Well come to home page .. ");
 })
 
+app.get('/about', (req, res) => {
+    res.end(`Hello ${req.query.name}`);
+})
 
-server.listen(2000, () => console.log("Server is running ! in http//localhost:2000/"));
+app.listen(2000, () => console.log("Server is running ! in http//localhost:2000/"));
