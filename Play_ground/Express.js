@@ -23,4 +23,10 @@ app.post('/student', (req, res) => {
         res.end("Sucessfully added student .. ")
     })
 })
+
+// fix this code .. 
+app.get('/student/:id', (req, res) => {
+    console.log(req.params);
+    res.end(`Succesfully comiplited you task ${req.params}`);
+})
 app.listen(2000, () => console.log("The server running at port 2000 .."));
