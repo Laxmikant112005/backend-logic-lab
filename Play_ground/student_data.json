@@ -1,0 +1,59 @@
+
+[
+    {
+        "id": 1,
+        "name": "Rahul",
+        "age": 20,
+        "course": "Computer Science",
+        "city": "Bengaluru",
+        "marks": 82
+    },
+    {
+        "id": 2,
+        "name": "Sneha",
+        "age": 21,
+        "course": "Information Science",
+        "city": "Mysuru",
+        "marks": 88
+    },
+    {
+        "id": 3,
+        "name": "Arjun",
+        "age": 19,
+        "course": "Electronics",
+        "city": "Hubli",
+        "marks": 74
+    },
+    {
+        "id": 4,
+        "name": "Priya",
+        "age": 22,
+        "course": "Mechanical Engineering",
+        "city": "Belagavi",
+        "marks": 89
+    },
+    {
+        "id": 5,
+        "name": "Kiran",
+        "age": 20,
+        "course": "Computer Science",
+        "city": "Dharwad",
+        "marks": 76
+    },
+    {
+        "id": 6,
+        "name": "Laxmikant",
+        "age": 20,
+        "course": "Computer Science",
+        "city": "Bengaluru",
+        "marks": 90
+    },
+    {
+        "id": 7,
+        "name": "Basavaraj",
+        "age": 22,
+        "course": "Mechanical Engineering",
+        "city": "Bengaluru",
+        "marks": 85
+    }
+]

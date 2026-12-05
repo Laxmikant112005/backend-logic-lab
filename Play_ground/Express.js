@@ -1,23 +1,26 @@
-const {std_list}= require("../student-management/student_data")
 const express = require('express');
-const app = express();
-const std = std_list();
+const std = require('./student_data.json')
+const fs = require('fs');
 
-app.get('/', (req, res) =>{
-    res.end("Well come to Home page .");
+const app = express()
+
+app.use(express.json());
+app.get('/', (req, res) => {
+    const std_name = std.map((s) => {
+        return s.name
+    })
+    res.end(`Well come to home page ! ... ${std_name}`)
 })
 
-app.get('/about', (req, res) => {
-    let id = Number(req.query.id);
+app.post('/student', (req, res) => {
+    const name = req.body;
+    std.push(name)
+    fs.writeFile("./student_data.json", JSON.stringify(std) ,(err) => {
+        if(err){
+            console.log("Sorry somting is going rongs ...");
+        }
 
-    let student = std[id % std.length];
-
-    let marks = Object.entries(student.marks)
-        .map(([key, value]) => `${key}: ${value}`)
-        .join(', ');
-
-    res.end(`The user name is ${student.name} of age ${student.age}.
-    The marks are: ${marks}`);
-});
-
-app.listen(2000, () => console.log("The server running at port 2000"))
+        res.end("Sucessfully added student .. ")
+    })
+})
+app.listen(2000, () => console.log("The server running at port 2000 .."));
