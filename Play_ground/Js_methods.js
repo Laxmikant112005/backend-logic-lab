@@ -1,5 +1,6 @@
 // map() => create a new array and transform the elements from original array:
 
+const e = require("express");
 const {std_list} = require("../student-management/student_data");
 const students = std_list();
 
@@ -78,3 +79,38 @@ console.log(`slicing ${arr.slice(1, 5)}`)
 const name = ["Kiran", "laxmi", "manju", "basu"]
 
 console.log(name.join(" "));
+
+
+// strings and its methods .. 
+
+let str = "Hello well come to javascript 143";
+
+console.log(str.toUpperCase());
+console.log(str.toLowerCase());
+
+console.log(str.includes("java"));
+console.log(str.includes('Javascript'));
+
+console.log(str.indexOf("e"));
+console.log(str.lastIndexOf("e"));
+
+console.log(str.startsWith("H"));
+console.log(str.endsWith("e"));
+
+console.log(str.slice(5, 15));
+console.log(str.substring(5));
+
+let len = str.length;
+
+console.log(str.replace("javascript", "Java"));
+console.log(str.replace("Well", ""));
+
+console.log(str.replace(/[0-9]/g, ""));
+
+let arr2 = str.split(" ");
+let arr1 = str.split("");
+
+console.log(arr2);
+console.log(arr1);
+
+console.log(arr2.join(" "));
